@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Jyoshna Rani Anthati — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+:root {
+  --red: #E60023;
+  --red-hover: #AD081B;
+  --red-soft: #fff0f1;
+  --bg: #f8f8f8; /* Pinterest's exact bg */
+  --white: #ffffff;
+  --text: #111111;
+  --muted: #767676;
+  --border: #e2e2e2;
+  --card-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  --card-shadow-hover: 0 8px 32px rgba(0,0,0,0.18);
+  --radius: 16px;
+  --font: 'DM Sans', sans-serif;
+  --font-serif: 'DM Serif Display', serif;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* ── NAVBAR ── */
+nav {
+  position: sticky; top: 0; z-index: 200;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center;
+  padding: 0 2rem; height: 60px; gap: 1rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+
+.nav-pill-wrap { display: flex; gap: 0.4rem; flex: 1; justify-content: center; }
+.nav-pill {
+  padding: 0.45rem 1.1rem; border-radius: 999px;
+  font-size: 0.9rem; font-weight: 600;
+  color: var(--text); text-decoration: none;
+  transition: background 0.15s;
+}
+.nav-pill:hover { background: var(--border); }
+.nav-pill.active { background: var(--text); color: var(--white); }
+.nav-icons { display: flex; gap: 0.5rem; margin-left: auto; }
+.icon-btn {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: #efefef; border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  text-decoration: none; color: var(--text);
+  transition: background 0.15s;
+}
+.icon-btn:hover { background: var(--border); }
+.icon-btn svg { width: 20px; height: 20px; fill: currentColor; }
+
+/* ── HERO ── */
+.hero {
+  max-width: 680px; margin: 0 auto;
+  padding: 4.5rem 1.5rem 2rem;
+  text-align: center;
+}
+.hero-avatar {
+  width: 96px; height: 96px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--red) 0%, #ff6b6b 100%);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1.2rem;
+  font-family: var(--font-serif); font-size: 2.2rem;
+  color: #fff; letter-spacing: -1px;
+  box-shadow: 0 4px 20px rgba(230,0,35,0.3);
+}
+.hero h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 400; line-height: 1.1;
+  color: var(--text); margin-bottom: 0.4rem;
+}
+.hero-tagline {
+  font-size: 1rem; color: var(--muted); font-weight: 400;
+  margin-bottom: 1.2rem;
+}
+.hero-summary {
+  font-size: 0.92rem; color: #555; line-height: 1.75;
+  margin-bottom: 1.8rem; max-width: 520px; margin-left: auto; margin-right: auto;
+}
+.hero-actions { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; }
+.btn-red {
+  background: var(--red); color: #fff;
+  padding: 0.65rem 1.4rem; border-radius: 999px;
+  font-size: 0.9rem; font-weight: 600;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  display: inline-flex; align-items: center; gap: 0.4rem;
+}
+.btn-red:hover { background: var(--red-hover); transform: scale(1.02); }
+.btn-ghost {
+  background: #efefef; color: var(--text);
+  padding: 0.65rem 1.4rem; border-radius: 999px;
+  font-size: 0.9rem; font-weight: 600;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: background 0.15s;
+  display: inline-flex; align-items: center; gap: 0.4rem;
+}
+.btn-ghost:hover { background: var(--border); }
+
+.hero-stats {
+  display: flex; gap: 2rem; justify-content: center; margin-top: 2rem;
+  padding-top: 1.5rem; border-top: 1px solid var(--border);
+}
+.stat { text-align: center; }
+.stat-num { font-size: 1.5rem; font-weight: 700; color: var(--text); }
+.stat-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+
+/* ── SECTION HEADERS ── */
+.section-wrap { padding: 3rem 2rem 1.5rem; max-width: 1280px; margin: 0 auto; }
+.section-head {
+  display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1.4rem;
+}
+.section-head h2 {
+  font-family: var(--font-serif); font-size: 1.7rem; font-weight: 400; color: var(--text);
+}
+.section-head .pill-count {
+  background: var(--red-soft); color: var(--red);
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 1px;
+  padding: 3px 10px; border-radius: 999px;
+}
+.section-head .see-all {
+  margin-left: auto; font-size: 0.85rem; font-weight: 600;
+  color: var(--muted); text-decoration: none;
+}
+.section-head .see-all:hover { color: var(--text); }
+
+/* ── HORIZONTAL SCROLL TRACK ── */
+.h-track-wrap { position: relative; }
+.h-track {
+  display: flex; gap: 1rem; overflow-x: auto;
+  padding: 0 2rem 1.2rem;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.h-track::-webkit-scrollbar { display: none; }
+
+/* ── EXPERIENCE CARDS ── */
+.exp-card {
+  flex: 0 0 300px; scroll-snap-align: start;
+  background: var(--white); border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+  overflow: hidden; transition: box-shadow 0.2s, transform 0.2s;
+  cursor: default; position: relative;
+}
+.exp-card:hover { box-shadow: var(--card-shadow-hover); transform: translateY(-4px); }
+.exp-card-top {
+  height: 8px;
+  background: linear-gradient(90deg, var(--red), #ff6b6b);
+}
+.exp-card-body { padding: 1.4rem; }
+.exp-badge {
+  display: inline-block; font-size: 0.68rem; font-weight: 700;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--red); background: var(--red-soft);
+  padding: 3px 9px; border-radius: 999px; margin-bottom: 0.7rem;
+}
+.exp-card h3 { font-size: 0.98rem; font-weight: 700; color: var(--text); margin-bottom: 0.2rem; line-height: 1.35; }
+.exp-company { font-size: 0.8rem; color: var(--red); font-weight: 600; margin-bottom: 0.15rem; }
+.exp-date { font-size: 0.73rem; color: var(--muted); margin-bottom: 1rem; }
+.exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
+.exp-bullets li {
+  font-size: 0.8rem; color: #555; line-height: 1.55;
+  padding-left: 0.9rem; position: relative;
+}
+.exp-bullets li::before {
+  content: ''; position: absolute; left: 0; top: 8px;
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--red);
+}
+
+/* ── PINTEREST MASONRY — PROJECTS ── */
+.masonry-wrap { padding: 0 2rem; max-width: 1280px; margin: 0 auto; }
+.masonry {
+  columns: 4 220px; column-gap: 1rem;
+}
+.pin-card {
+  break-inside: avoid; margin-bottom: 1rem;
+  background: var(--white); border-radius: var(--radius);
+  box-shadow: var(--card-shadow); overflow: hidden;
+  transition: box-shadow 0.2s, transform 0.2s; cursor: default;
+}
+.pin-card:hover { box-shadow: var(--card-shadow-hover); transform: translateY(-3px); }
+.pin-thumb {
+  width: 100%; aspect-ratio: 4/3;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.8rem;
+}
+.pin-body { padding: 1rem 1rem 1.2rem; }
+.pin-tag {
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 0.4rem;
+}
+.pin-card h3 { font-size: 0.9rem; font-weight: 700; color: var(--text); margin-bottom: 0.3rem; line-height: 1.35; }
+.pin-card p { font-size: 0.78rem; color: #666; line-height: 1.6; }
+.pin-card .pin-org {
+  margin-top: 0.6rem; font-size: 0.73rem; color: var(--red); font-weight: 600;
+}
+.pin-save {
+  display: none; position: absolute; top: 0.6rem; right: 0.6rem;
+  background: var(--red); color: #fff; border: none; border-radius: 999px;
+  padding: 6px 14px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+}
+.pin-card-wrap { position: relative; }
+.pin-card-wrap:hover .pin-save { display: block; }
+
+/* ── TECH STACK ── */
+.tech-section { padding: 0 2rem 3rem; max-width: 1280px; margin: 0 auto; }
+.tech-group { margin-bottom: 2rem; }
+.tech-group-label {
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 0.8rem;
+}
+.tech-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.chip {
+  display: flex; align-items: center; gap: 0.45rem;
+  background: var(--white); border: 1.5px solid var(--border);
+  border-radius: 999px; padding: 0.4rem 0.9rem;
+  font-size: 0.82rem; font-weight: 500; color: var(--text);
+  transition: all 0.15s; cursor: default;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.chip:hover {
+  border-color: var(--red); color: var(--red);
+  box-shadow: 0 2px 8px rgba(230,0,35,0.15);
+  transform: translateY(-1px);
+}
+.chip-icon { font-size: 1rem; line-height: 1; }
+
+/* ── EDUCATION ── */
+.edu-section { padding: 0 2rem 3rem; max-width: 1280px; margin: 0 auto; }
+.edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+.edu-card {
+  background: var(--white); border-radius: var(--radius);
+  box-shadow: var(--card-shadow); padding: 1.5rem 1.5rem 1.5rem 1.8rem;
+  position: relative; overflow: hidden; transition: all 0.2s;
+}
+.edu-card::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+  width: 5px; background: var(--red);
+}
+.edu-card:hover { box-shadow: var(--card-shadow-hover); transform: translateY(-3px); }
+.edu-icon { font-size: 1.6rem; margin-bottom: 0.6rem; }
+.edu-degree { font-size: 0.95rem; font-weight: 700; color: var(--text); margin-bottom: 0.25rem; }
+.edu-school { font-size: 0.82rem; color: var(--red); font-weight: 600; margin-bottom: 0.2rem; }
+.edu-meta { font-size: 0.75rem; color: var(--muted); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--white); border-top: 1px solid var(--border);
+  text-align: center; padding: 2.5rem 1.5rem;
+  margin-top: 2rem;
+}
+footer .f-logo {
+  font-family: var(--font-serif); font-size: 1.4rem; color: var(--text); margin-bottom: 0.3rem;
+}
+footer p { font-size: 0.78rem; color: var(--muted); }
+.f-links { display: flex; gap: 1.5rem; justify-content: center; margin: 0.8rem 0; }
+.f-links a { font-size: 0.82rem; color: var(--muted); text-decoration: none; font-weight: 500; }
+.f-links a:hover { color: var(--red); }
+
+/* ── DIVIDER ── */
+.divider { border: none; border-top: 1px solid var(--border); margin: 0.5rem 2rem; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 640px) {
+  .nav-pill-wrap { display: none; }
+  .h-track { padding: 0 1rem 1rem; }
+  .section-wrap, .masonry-wrap, .tech-section, .edu-section { padding-left: 1rem; padding-right: 1rem; }
+  .masonry { columns: 2 160px; }
+  .hero { padding: 3rem 1rem 1.5rem; }
+}
+
+/* ── SCROLL FADE IN ── */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.hero > * { animation: fadeUp 0.5s ease both; }
+.hero > *:nth-child(1) { animation-delay: 0.05s; }
+.hero > *:nth-child(2) { animation-delay: 0.12s; }
+.hero > *:nth-child(3) { animation-delay: 0.19s; }
+.hero > *:nth-child(4) { animation-delay: 0.26s; }
+.hero > *:nth-child(5) { animation-delay: 0.33s; }
+.hero > *:nth-child(6) { animation-delay: 0.4s; }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-pill-wrap">
+    <a class="nav-pill active" href="#">Home</a>
+    <a class="nav-pill" href="#experience">Experience</a>
+    <a class="nav-pill" href="#projects">Projects</a>
+    <a class="nav-pill" href="#tech">Skills</a>
+    <a class="nav-pill" href="#education">Education</a>
+  </div>
+  <div class="nav-icons">
+    <a class="icon-btn" href="https://github.com/Jyoshnarani1010" target="_blank" rel="noopener" aria-label="GitHub">
+      <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.65 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+    </a>
+    <a class="icon-btn" href="mailto:Jyoshnav.1010@gmail.com" aria-label="Email">
+      <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 2-8 5-8-5h16zm0 12H4V9l8 5 8-5v9z"/></svg>
+    </a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-avatar">JR</div>
+  <h1>Jyoshna Rani Anthati</h1>
+  <p class="hero-tagline">Senior AI Software Engineer &nbsp;·&nbsp; Data Scientist &nbsp;·&nbsp; ML Engineer</p>
+  <p class="hero-summary">Masters Graduate in Data Science with 5+ years of experience in software engineering, machine learning, and data-driven systems. Building intelligent, scalable solutions across AI, embedded systems, and cloud-native architectures.</p>
+  <div class="hero-actions">
+    <a href="mailto:Jyoshnav.1010@gmail.com" class="btn-red">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="15" height="15"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+      Contact me
+    </a>
+    <a href="https://github.com/Jyoshnarani1010" target="_blank" rel="noopener" class="btn-ghost">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.65 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+      GitHub
+    </a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">5+</div><div class="stat-label">Years Exp.</div></div>
+    <div class="stat"><div class="stat-num">5</div><div class="stat-label">Roles</div></div>
+    <div class="stat"><div class="stat-num">4</div><div class="stat-label">Projects</div></div>
+    <div class="stat"><div class="stat-num">2</div><div class="stat-label">Degrees</div></div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ── EXPERIENCE ── -->
+<div class="section-wrap" id="experience">
+  <div class="section-head">
+    <h2>Experience</h2>
+    <span class="pill-count">5 ROLES</span>
+  </div>
+</div>
+<div class="h-track-wrap">
+  <div class="h-track">
+
+    <!-- Card 1 -->
+    <div class="exp-card">
+      <div class="exp-card-top"></div>
+      <div class="exp-card-body">
+        <span class="exp-badge">Current</span>
+        <h3>Senior AI Software Engineer</h3>
+        <div class="exp-company">LTIMindtree · Home Depot, USA</div>
+        <div class="exp-date">Dec 2025 — Present</div>
+        <ul class="exp-bullets">
+          <li>Designed and deployed enterprise AI solutions leveraging LLMs, RAG, LangChain, and vector databases for intelligent decision-support systems.</li>
+          <li>Developed ML and optimization pipelines for large-scale data processing using Python, Scikit-learn, SQL, and cloud-native tech.</li>
+          <li>Built AI agents integrating LLMs with enterprise apps through REST APIs and distributed microservices.</li>
+          <li>Investigated prompt engineering, retrieval optimization, and model evaluation to improve production AI reliability.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="exp-card">
+      <div class="exp-card-top"></div>
+      <div class="exp-card-body">
+        <span class="exp-badge">2025</span>
+        <h3>Software Engineer</h3>
+        <div class="exp-company">Cloud Systems · Community Bank NA, USA</div>
+        <div class="exp-date">Feb 2025 — Dec 2025</div>
+        <ul class="exp-bullets">
+          <li>Designed scalable ML pipelines for data processing, feature engineering, model inference, and predictive analytics using Python, SQL, and cloud-native architectures.</li>
+          <li>Developed AI-driven applications integrating ML models with distributed microservices and RESTful APIs.</li>
+          <li>Research-oriented experimentation in supervised learning, hyperparameter tuning, and statistical evaluation.</li>
+          <li>Built scalable data infrastructures for high-volume ingestion and production-grade AI/ML solutions.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="exp-card">
+      <div class="exp-card-top"></div>
+      <div class="exp-card-body">
+        <span class="exp-badge">2023 – 2025</span>
+        <h3>Data Analyst</h3>
+        <div class="exp-company">Empro Systems, United States</div>
+        <div class="exp-date">Aug 2023 — Feb 2025</div>
+        <ul class="exp-bullets">
+          <li>Built predictive analytics and ML solutions using Python, SQL, Scikit-learn, and statistical modeling to identify trends and business drivers.</li>
+          <li>Designed end-to-end data pipelines for acquisition, cleansing, transformation, and large-scale analytical processing.</li>
+          <li>Conducted EDA, hypothesis testing, and quantitative research for actionable insights.</li>
+          <li>Built and evaluated ML models using classification, regression, clustering, and forecasting techniques.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="exp-card">
+      <div class="exp-card-top"></div>
+      <div class="exp-card-body">
+        <span class="exp-badge">2019 – 2021</span>
+        <h3>Software Engineer</h3>
+        <div class="exp-company">HCL Technologies, India</div>
+        <div class="exp-date">Sep 2019 — Apr 2021</div>
+        <ul class="exp-bullets">
+          <li>Developed data-driven solutions using Python, SQL, and statistical modeling to extract insights from large structured datasets.</li>
+          <li>Performed EDA, feature selection, data preprocessing, and predictive modeling to identify patterns and optimization opportunities.</li>
+          <li>Designed automated data pipelines for large-scale integration, validation, and performance monitoring.</li>
+          <li>Applied ML methods — classification, regression, clustering, and forecasting — for intelligent decision-making.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="exp-card">
+      <div class="exp-card-top"></div>
+      <div class="exp-card-body">
+        <span class="exp-badge">Internship</span>
+        <h3>Embedded Application Design &amp; Testing Intern</h3>
+        <div class="exp-company">Navica Communications Pvt. Ltd., India</div>
+        <div class="exp-date">Dec 2018 — Jan 2019</div>
+        <ul class="exp-bullets">
+          <li>Gained hands-on exposure to embedded systems development and QA processes.</li>
+          <li>Worked on embedded application design and testing workflows in a professional engineering environment.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<hr class="divider" style="margin-top:1rem;"/>
+
+<!-- ── PROJECTS (Masonry Pinterest grid) ── -->
+<div class="section-wrap" id="projects">
+  <div class="section-head">
+    <h2>Projects &amp; Seminars</h2>
+    <span class="pill-count">4 PINS</span>
+  </div>
+</div>
+<div class="masonry-wrap">
+  <div class="masonry">
+
+    <div class="pin-card-wrap">
+      <div class="pin-card">
+        <div class="pin-thumb" style="background:linear-gradient(135deg,#ffe0e3,#ffd6d6);">❤️</div>
+        <div class="pin-body">
+          <div class="pin-tag">ML · Healthcare · Aug 2023</div>
+          <h3>Heart Attack Analysis &amp; Prediction Using Machine Learning</h3>
+          <p>Predictive analytics research on cardiovascular disease detection using healthcare datasets. Implemented and compared Logistic Regression, Random Forest, SVM, Neural Networks, and XGBoost. Evaluated with Accuracy, Precision, Recall, F1-score, and ROC-AUC for early clinical risk prediction.</p>
+          <div class="pin-org">Independent Project</div>
+        </div>
+      </div>
+      <button class="pin-save">Save</button>
+    </div>
+
+    <div class="pin-card-wrap">
+      <div class="pin-card">
+        <div class="pin-thumb" style="background:linear-gradient(135deg,#e3f0ff,#d0e8ff);">🌡️</div>
+        <div class="pin-body">
+          <div class="pin-tag">Embedded · IoT · Jan 2019</div>
+          <h3>Temperature-Controlled Fan Using 555 Timer &amp; AT89S52 Microcontroller</h3>
+          <p>Led a student team in designing an automated temperature-based fan speed control system. Integrated LM35 sensor with AT89S52 microcontroller for threshold-based automation with user-controlled settings and live temperature display.</p>
+          <div class="pin-org">Jayamukhi ITS · Capstone Team Lead</div>
+        </div>
+      </div>
+      <button class="pin-save">Save</button>
+    </div>
+
+    <div class="pin-card-wrap">
+      <div class="pin-card">
+        <div class="pin-thumb" style="background:linear-gradient(135deg,#e8ffe3,#d3f5cb);">🚗</div>
+        <div class="pin-body">
+          <div class="pin-tag">Embedded · Safety · Jul 2018</div>
+          <h3>Automatic Engine Locking System for Drunken Drivers</h3>
+          <p>Designed an embedded prototype that disabled engine ignition upon detecting alcohol. Integrated alcohol sensor with microcontroller for real-time decision-making using LCD display, relay module, and buzzer alerts.</p>
+          <div class="pin-org">Jayamukhi ITS · Mini Project</div>
+        </div>
+      </div>
+      <button class="pin-save">Save</button>
+    </div>
+
+    <div class="pin-card-wrap">
+      <div class="pin-card">
+        <div class="pin-thumb" style="background:linear-gradient(135deg,#f5e3ff,#ead6ff);">💊</div>
+        <div class="pin-body">
+          <div class="pin-tag">Biomedical · RF · Feb 2019</div>
+          <h3>Microelectronic Pill &amp; Biomedical Telemetry Systems</h3>
+          <p>In-depth technical seminar on ingestible microelectronic devices for biomedical monitoring. Covered telemetry principles, sensor integration, RF communication, and clinical applications.</p>
+          <div class="pin-org">Jayamukhi ITS · Final Year Seminar</div>
+        </div>
+      </div>
+      <button class="pin-save">Save</button>
+    </div>
+
+  </div>
+</div>
+
+<hr class="divider" style="margin: 2rem 2rem 0;"/>
+
+<!-- ── TECH STACK ── -->
+<div class="section-wrap" id="tech">
+  <div class="section-head">
+    <h2>Tech Stack</h2>
+    <span class="pill-count">35+ SKILLS</span>
+  </div>
+</div>
+<div class="tech-section">
+
+  <div class="tech-group">
+    <div class="tech-group-label">AI &amp; Machine Learning</div>
+    <div class="tech-chips">
+      <div class="chip"><span class="chip-icon">🤖</span>Machine Learning</div>
+      <div class="chip"><span class="chip-icon">🦜</span>LangChain</div>
+      <div class="chip"><span class="chip-icon">🧠</span>LLMs / RAG</div>
+      <div class="chip"><span class="chip-icon">📊</span>Scikit-learn</div>
+      <div class="chip"><span class="chip-icon">🐼</span>Pandas</div>
+      <div class="chip"><span class="chip-icon">🔢</span>NumPy</div>
+      <div class="chip"><span class="chip-icon">📈</span>Predictive Modeling</div>
+      <div class="chip"><span class="chip-icon">📉</span>Statistical Analysis</div>
+      <div class="chip"><span class="chip-icon">🗄️</span>Vector Databases</div>
+      <div class="chip"><span class="chip-icon">✏️</span>Prompt Engineering</div>
+    </div>
+  </div>
+
+  <div class="tech-group">
+    <div class="tech-group-label">Programming Languages</div>
+    <div class="tech-chips">
+      <div class="chip"><span class="chip-icon">🐍</span>Python</div>
+      <div class="chip"><span class="chip-icon">☕</span>Java</div>
+      <div class="chip"><span class="chip-icon">🗃️</span>SQL</div>
+      <div class="chip"><span class="chip-icon">🌐</span>JavaScript</div>
+      <div class="chip"><span class="chip-icon">⚙️</span>C / C++</div>
+      <div class="chip"><span class="chip-icon">🔌</span>Embedded C</div>
+    </div>
+  </div>
+
+  <div class="tech-group">
+    <div class="tech-group-label">Software &amp; Backend</div>
+    <div class="tech-chips">
+      <div class="chip"><span class="chip-icon">🌱</span>Spring Boot</div>
+      <div class="chip"><span class="chip-icon">🔗</span>REST APIs</div>
+      <div class="chip"><span class="chip-icon">🧩</span>Microservices</div>
+      <div class="chip"><span class="chip-icon">🅰️</span>Angular</div>
+      <div class="chip"><span class="chip-icon">🚀</span>CI/CD Pipelines</div>
+    </div>
+  </div>
+
+  <div class="tech-group">
+    <div class="tech-group-label">Databases &amp; Dev Tools</div>
+    <div class="tech-chips">
+      <div class="chip"><span class="chip-icon">🐬</span>MySQL</div>
+      <div class="chip"><span class="chip-icon">🐘</span>PostgreSQL</div>
+      <div class="chip"><span class="chip-icon">🖥️</span>SQL Server</div>
+      <div class="chip"><span class="chip-icon">🐙</span>Git</div>
+      <div class="chip"><span class="chip-icon">🐧</span>Linux</div>
+      <div class="chip"><span class="chip-icon">📓</span>Jupyter Notebook</div>
+      <div class="chip"><span class="chip-icon">📐</span>MATLAB</div>
+      <div class="chip"><span class="chip-icon">🎯</span>VS Code</div>
+      <div class="chip"><span class="chip-icon">💡</span>IntelliJ</div>
+      <div class="chip"><span class="chip-icon">📋</span>Jira</div>
+    </div>
+  </div>
+
+  <div class="tech-group">
+    <div class="tech-group-label">Hardware &amp; Embedded Systems</div>
+    <div class="tech-chips">
+      <div class="chip"><span class="chip-icon">🔧</span>Embedded Systems</div>
+      <div class="chip"><span class="chip-icon">💾</span>Microcontrollers</div>
+      <div class="chip"><span class="chip-icon">⚡</span>Digital Logic Design</div>
+      <div class="chip"><span class="chip-icon">📡</span>Signal Processing</div>
+      <div class="chip"><span class="chip-icon">🔬</span>FPGA Concepts</div>
+      <div class="chip"><span class="chip-icon">🧪</span>VLSI Fundamentals</div>
+      <div class="chip"><span class="chip-icon">🌡️</span>Sensor Interfacing</div>
+      <div class="chip"><span class="chip-icon">🏭</span>Control Systems</div>
+    </div>
+  </div>
+
+</div>
+
+<hr class="divider" style="margin: 0 2rem;"/>
+
+<!-- ── EDUCATION ── -->
+<div class="section-wrap" id="education">
+  <div class="section-head">
+    <h2>Education</h2>
+    <span class="pill-count">2 DEGREES</span>
+  </div>
+</div>
+<div class="edu-section">
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-icon">🎓</div>
+      <div class="edu-degree">Master of Science in Data Science</div>
+      <div class="edu-school">University of Alabama at Birmingham (UAB)</div>
+      <div class="edu-meta">Aug 2022 — Dec 2023 &nbsp;·&nbsp; GPA: 3.33 / 4.00</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-icon">⚡</div>
+      <div class="edu-degree">B.Tech — Electronics &amp; Communication Engineering</div>
+      <div class="edu-school">Jayamukhi Institute of Technological Sciences</div>
+      <div class="edu-meta">June 2015 — May 2019 &nbsp;·&nbsp; GPA: 8.00 / 10.00</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="f-logo">Jyoshna Rani Anthati</div>
+  <div class="f-links">
+    <a href="https://github.com/Jyoshnarani1010" target="_blank" rel="noopener">GitHub</a>
+    <a href="mailto:Jyoshnav.1010@gmail.com">Jyoshnav.1010@gmail.com</a>
+  </div>
+  <p>© 2025 Jyoshna Rani Anthati · All rights reserved</p>
+</footer>
+
+</body>
+</html>
